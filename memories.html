@@ -1,0 +1,129 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Memories 💗</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Beautiful Memories 💗</h1>
+
+        <p>Every moment with you is special, Chinnu! 🌸</p>
+        <p>Click on each button to open a special memory!</p>
+
+        <!-- MEMORY BUTTONS -->
+
+        <div class="memory-buttons">
+
+            <button type="button"
+                onclick="openMedia('images/Memory1.jpeg', 'image')">
+                Memory1 💗
+            </button>
+
+            <button type="button"
+                onclick="openMedia('images/Memory2.jpeg', 'image')">
+                Memory2 💗
+            </button>
+
+            <button type="button"
+                onclick="openMedia('images/Memory3.jpeg', 'image')">
+                Memory3 💗
+            </button>
+
+            <button type="button"
+                onclick="openMedia('images/video1.mp4', 'video')">
+                Video1 🎥
+            </button>
+
+        </div>
+
+        <!-- MEDIA POPUP -->
+
+            <div id="mediaPopup" class="popup">
+
+    <span class="close" onclick="closeMedia()">×</span>
+
+    <img id="popupImage" style="display:none;">
+
+    <video id="popupVideo" controls
+           style="display:none;"></video>
+        </div>
+
+        <!-- NEXT PAGE BUTTON -->
+
+        <div style="margin-top:30px;">
+            <a href="letter.html">
+                <button type="button">
+                    Next Surprise 💌
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openMedia(src, type) {
+
+            const popup = document.getElementById("mediaPopup");
+            const image = document.getElementById("popupImage");
+            const video = document.getElementById("popupVideo");
+
+            image.style.display = "none";
+            video.style.display = "none";
+
+            video.pause();
+
+            popup.style.display = "flex";
+
+            if (type === "image") {
+
+                image.src = src;
+                image.style.display = "block";
+
+                image.onerror = function() {
+                    alert("Image not found! Check the image name inside your images folder.");
+                    closeMedia();
+                };
+
+            } else {
+
+                video.src = src;
+                video.style.display = "block";
+
+                video.load();
+
+            }
+        }
+
+
+        function closeMedia() {
+
+            const popup = document.getElementById("mediaPopup");
+            const image = document.getElementById("popupImage");
+            const video = document.getElementById("popupVideo");
+
+            popup.style.display = "none";
+
+            image.removeAttribute("src");
+
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+
+        }
+
+    </script>
+
+</body>
+</html>
